@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>OpenLive Sample UI</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">OpenLive Sample UI</p>
+          <h1>Simple mobile demo for the live API.</h1>
+          <p class="subhead">
+            Back camera, mic, text input, and streamed assistant replies. No AR,
+            no extra layers.
+          </p>
+        </div>
+        <div id="status" class="status disconnected">Disconnected</div>
+      </section>
+
+      <section class="device-card">
+        <div id="secureContextNotice" class="notice hidden"></div>
+
+        <div class="camera-wrap">
+          <video id="cameraPreview" autoplay playsinline muted></video>
+          <div id="cameraPlaceholder" class="camera-placeholder">
+            Back camera preview
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="connectBtn" class="btn primary">Connect</button>
+          <button id="cameraBtn" class="btn secondary">Start Camera</button>
+          <button id="micBtn" class="btn secondary">Start Mic</button>
+          <button id="commitBtn" class="btn secondary">Send Voice Turn</button>
+          <button id="disconnectBtn" class="btn danger">Disconnect</button>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-pill">
+            <span class="label">Camera</span>
+            <span id="cameraState">idle</span>
+          </div>
+          <div class="info-pill">
+            <span class="label">Mic</span>
+            <span id="micState">idle</span>
+          </div>
+          <div class="info-pill">
+            <span class="label">API</span>
+            <span id="apiTarget">loading</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Ask Something</h2>
+          <p>Type to trigger a response immediately, or use a manual voice turn.</p>
+        </div>
+        <div class="composer">
+          <textarea
+            id="textInput"
+            rows="3"
+            placeholder="What am I pointing at?"
+          ></textarea>
+          <button id="sendBtn" class="btn primary">Send Text</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Live Feed</h2>
+          <p>Server events and streaming assistant output.</p>
+        </div>
+        <div id="feed" class="feed"></div>
+      </section>
+    </main>
+
+    <script src="/config.js"></script>
+    <script src="/media-handler.js"></script>
+    <script src="/openlive-client.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

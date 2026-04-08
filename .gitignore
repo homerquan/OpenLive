@@ -1,0 +1,16 @@
+.DS_Store
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+__pycache__/
+*.pyc
+
+logs/
+openlive.pid
+openlive-universal.pid
+
+openlive-sample-ui/node_modules/
+openlive-sample-ui/logs/
+openlive-sample-ui/sample-ui.pid
+openlive-sample-ui/sample-ui-universal.pid
